@@ -1,0 +1,22 @@
+#include<iostream>
+using namespace std;
+int main(){
+int t;
+cin>>t;
+while(t--){
+int n;
+cin>>n;
+char arr[n];
+for(int i=0;i<n;i++) cin>>arr[i];
+int freq[26]={};
+for(int i=0;i<n;i++) freq[arr[i]-'a']++;
+int maxFreq=0;
+char maxChar='a';
+for(int i=0;i<26;i++){
+if(freq[i]>maxFreq){maxFreq=freq[i];maxChar='a'+i;}
+}
+if(maxFreq==1) cout<<"No Duplicates Present\n";
+else cout<<maxChar<<"-"<<maxFreq<<"\n";
+}
+return 0;
+}
